@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Unblocked Games — Minimal Starter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Unblocked Games — Minimal Starter</h1>
+    <input id="search" placeholder="Search games..." aria-label="Search games" />
+  </header>
+
+  <main id="games">
+    <!-- Replace these cards with your own games or links -->
+    <section class="card" data-title="Sample Game 1">
+      <div class="thumb">SG</div>
+      <h2>Sample Game 1</h2>
+      <p>A tiny demo page that you can replace with an HTML5 game at <code>games/sample-game-1/index.html</code>.</p>
+      <a class="play" href="games/sample-game-1/index.html" target="_blank" rel="noopener">Play</a>
+    </section>
+
+    <section class="card" data-title="External Example">
+      <div class="thumb">EX</div>
+      <h2>External Example</h2>
+      <p>Example of linking to an external game (opens in a new tab).</p>
+      <a class="play" href="https://example.com" target="_blank" rel="noopener">Play</a>
+    </section>
+  </main>
+
+  <footer>
+    <small>Make sure you have rights to any games you host. Do not try to bypass network restrictions.</small>
+  </footer>
+
+  <script>
+    // simple search
+    const search = document.getElementById('search');
+    search.addEventListener('input', () => {
+      const q = search.value.toLowerCase();
+      document.querySelectorAll('#games .card').forEach(card => {
+        const title = card.dataset.title.toLowerCase();
+        card.style.display = title.includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
